@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI & Transformer Terms Quiz</title>
+    <title>Technical Terms Quiz</title>
     <style>
         * {
             margin: 0;
@@ -21,456 +21,671 @@
             padding: 20px;
         }
 
-        .quiz-container {
+        .container {
             background: white;
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 700px;
+            max-width: 800px;
             width: 100%;
-            overflow: hidden;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
         }
 
-        .quiz-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #333;
             text-align: center;
-        }
-
-        .quiz-header h1 {
-            font-size: 28px;
             margin-bottom: 10px;
+            font-size: 2.5rem;
         }
 
-        .quiz-header p {
-            opacity: 0.9;
-            font-size: 14px;
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
         }
 
         .progress-bar {
-            height: 6px;
             background: #e0e0e0;
-            width: 100%;
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
         }
 
         .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
             height: 100%;
-            background: #4caf50;
-            width: 0%;
+            border-radius: 10px;
             transition: width 0.3s ease;
         }
 
-        .quiz-body {
-            padding: 40px;
+        .score-display {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 20px;
+            font-weight: bold;
         }
 
-        .question-number {
-            color: #667eea;
-            font-weight: 600;
-            font-size: 14px;
-            margin-bottom: 10px;
+        .question-container {
+            margin-bottom: 30px;
         }
 
         .question-text {
-            font-size: 20px;
+            font-size: 1.5rem;
             color: #333;
-            margin-bottom: 30px;
-            line-height: 1.5;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: 600;
         }
 
         .options-container {
-            display: flex;
-            flex-direction: column;
+            display: grid;
             gap: 15px;
         }
 
         .option-btn {
-            padding: 18px 25px;
+            background: #f8f9fa;
             border: 2px solid #e0e0e0;
             border-radius: 12px;
-            background: white;
+            padding: 18px 25px;
+            font-size: 1.1rem;
             cursor: pointer;
-            font-size: 16px;
-            text-align: left;
             transition: all 0.3s ease;
-            color: #555;
+            text-align: left;
+            color: #333;
         }
 
         .option-btn:hover:not(:disabled) {
+            background: #667eea;
             border-color: #667eea;
-            background: #f8f9ff;
+            color: white;
+            transform: translateX(5px);
         }
 
         .option-btn.correct {
-            border-color: #4caf50;
-            background: #e8f5e9;
-            color: #2e7d32;
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
         }
 
         .option-btn.incorrect {
-            border-color: #f44336;
-            background: #ffebee;
-            color: #c62828;
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
         }
 
         .option-btn:disabled {
             cursor: not-allowed;
+            opacity: 0.7;
         }
 
-        .quiz-footer {
-            padding: 20px 40px;
-            border-top: 1px solid #e0e0e0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .feedback {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+            animation: slideDown 0.3s ease;
         }
 
-        .score-display {
-            font-size: 16px;
-            color: #666;
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+        }
+
+        .feedback-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .feedback-text {
+            color: #555;
+            line-height: 1.6;
         }
 
         .next-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(90deg, #667eea, #764ba2);
             color: white;
             border: none;
             padding: 15px 40px;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 30px;
             cursor: pointer;
-            transition: transform 0.2s ease;
+            margin-top: 25px;
+            display: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .next-btn.show {
+            display: inline-block;
         }
 
         .next-btn:hover {
             transform: translateY(-2px);
-        }
-
-        .next-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
         }
 
         .results-container {
             text-align: center;
-            padding: 50px 40px;
+            display: none;
         }
 
-        .results-icon {
-            font-size: 80px;
-            margin-bottom: 20px;
+        .results-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
         }
 
-        .results-title {
-            font-size: 32px;
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        .results-score {
-            font-size: 48px;
+        .final-score {
+            font-size: 4rem;
             font-weight: bold;
             color: #667eea;
             margin: 20px 0;
         }
 
-        .results-message {
-            font-size: 18px;
-            color: #666;
+        .final-percentage {
+            font-size: 2rem;
+            color: #764ba2;
+            margin-bottom: 30px;
+        }
+
+        .result-message {
+            font-size: 1.3rem;
+            color: #555;
             margin-bottom: 30px;
             line-height: 1.6;
         }
 
         .restart-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(90deg, #667eea, #764ba2);
             color: white;
             border: none;
             padding: 18px 50px;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 600;
+            font-size: 1.2rem;
+            border-radius: 30px;
             cursor: pointer;
-            transition: transform 0.2s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .restart-btn:hover {
             transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
         }
 
-        .hidden {
-            display: none;
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1rem;
         }
 
         @media (max-width: 600px) {
-            .quiz-body {
+            .container {
                 padding: 25px;
             }
 
+            h1 {
+                font-size: 2rem;
+            }
+
             .question-text {
-                font-size: 18px;
+                font-size: 1.2rem;
             }
 
-            .quiz-footer {
-                padding: 15px 25px;
-                flex-direction: column;
-                gap: 15px;
+            .option-btn {
+                padding: 15px 20px;
+                font-size: 1rem;
             }
 
-            .next-btn {
-                width: 100%;
+            .final-score {
+                font-size: 3rem;
             }
         }
     </style>
 </head>
 <body>
-    <div class="quiz-container">
-        <div class="quiz-header">
-            <h1>🧠 AI & Transformer Terms Quiz</h1>
-            <p>Test your knowledge of technical terms from the GPT tutorial</p>
+    <div class="container">
+        <!-- Quiz Section -->
+        <div id="quiz-section">
+            <h1>📚 Technical Terms Quiz</h1>
+            <p class="subtitle">Test your knowledge of 50 AI & Machine Learning Concepts</p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            
+            <div class="score-display">
+                Score: <span id="current-score">0</span> / <span id="total-questions">50</span>
+            </div>
+            
+            <div class="question-number">Question <span id="question-number">1</span> of 50</div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+            </div>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-title" id="feedback-title"></div>
+                <div class="feedback-text" id="feedback-text"></div>
+            </div>
+            
+            <button class="next-btn" id="next-btn">Next Question →</button>
         </div>
         
-        <div class="progress-bar">
-            <div class="progress-fill" id="progress"></div>
-        </div>
-
-        <div class="quiz-body" id="quiz-body">
-            <div class="question-number" id="question-number">Question 1 of 10</div>
-            <div class="question-text" id="question-text">Loading...</div>
-            <div class="options-container" id="options-container"></div>
-        </div>
-
-        <div class="results-container hidden" id="results-container">
-            <div class="results-icon" id="results-icon">🎉</div>
-            <h2 class="results-title" id="results-title">Quiz Complete!</h2>
-            <div class="results-score" id="results-score">8/10</div>
-            <p class="results-message" id="results-message">Great job! You have a solid understanding of these terms.</p>
-            <button class="restart-btn" onclick="restartQuiz()">Try Again</button>
-        </div>
-
-        <div class="quiz-footer" id="quiz-footer">
-            <div class="score-display">Score: <span id="current-score">0</span></div>
-            <button class="next-btn" id="next-btn" onclick="nextQuestion()" disabled>Next Question →</button>
+        <!-- Results Section -->
+        <div class="results-container" id="results-section">
+            <h1>🎉 Quiz Complete!</h1>
+            <div class="final-score" id="final-score">0</div>
+            <div class="final-percentage" id="final-percentage">0%</div>
+            <div class="result-message" id="result-message"></div>
+            <button class="restart-btn" id="restart-btn">🔄 Restart Quiz</button>
         </div>
     </div>
 
     <script>
-        const questions = [
+        // 50 Technical Terms with Definitions
+        const terms = [
+            {
+                term: "Probabilistic system",
+                definition: "A system that produces different outcomes based on probability rather than fixed rules; it can give multiple possible answers to the same input."
+            },
+            {
+                term: "Language model",
+                definition: "An AI system that learns patterns in how words or characters follow each other in language, allowing it to predict what comes next in a sequence."
+            },
             {
                 term: "Transformer architecture",
-                question: "What is the Transformer architecture?",
-                options: [
-                    "A specific neural network design introduced in 2017 that uses attention mechanisms to process sequences of data",
-                    "A database system for storing large amounts of text data",
-                    "A programming language for building AI applications",
-                    "A cloud storage service for machine learning models"
-                ],
-                correct: 0
+                definition: "A specific neural network design introduced in 2017 that uses attention mechanisms to process sequences of data, forming the basis of modern LLMs like GPT."
             },
             {
-                term: "Tokenization",
-                question: "What does tokenization mean in the context of language models?",
-                options: [
-                    "Breaking text into smaller units (tokens) that the model can process",
-                    "Encrypting text data for security purposes",
-                    "Translating text from one language to another",
-                    "Compressing text files to save storage space"
-                ],
-                correct: 0
+                term: "Neural network",
+                definition: "A computing system inspired by biological brains, consisting of interconnected nodes (neurons) that process information through weighted connections."
             },
             {
-                term: "Self-attention",
-                question: "What is self-attention in a Transformer?",
-                options: [
-                    "A mechanism where each token can attend to and gather information from other tokens in the same sequence",
-                    "A method for preventing the model from paying attention to irrelevant data",
-                    "A technique for focusing only on the most recent tokens in a sequence",
-                    "A way to reduce computational costs by ignoring certain tokens"
-                ],
-                correct: 0
+                term: "Pre-trained",
+                definition: "A model that has already been trained on a large dataset before being used for specific tasks, saving time and computational resources."
+            },
+            {
+                term: "Token/tokenization",
+                definition: "Breaking text into smaller units (tokens) that the model can process; tokens can be characters, words, or subword pieces."
+            },
+            {
+                term: "Character level language model",
+                definition: "A model that predicts one character at a time rather than whole words, resulting in longer sequences but simpler vocabulary."
+            },
+            {
+                term: "Concatenation",
+                definition: "Joining multiple strings or sequences together end-to-end to form one continuous piece."
+            },
+            {
+                term: "Vocabulary size",
+                definition: "The total number of unique tokens or characters the model can recognize and generate."
+            },
+            {
+                term: "Encoder/decoder",
+                definition: "Two parts of some neural network architectures; the encoder processes input data, and the decoder generates output from that encoded representation."
+            },
+            {
+                term: "Subword tokenizer",
+                definition: "A method that breaks words into smaller meaningful pieces rather than using whole words or individual characters."
+            },
+            {
+                term: "Byte pair encode (BPE)",
+                definition: "A specific tokenization algorithm that merges frequent character pairs to create efficient subword units."
+            },
+            {
+                term: "PyTorch",
+                definition: "A popular open-source machine learning library used for building and training neural networks."
+            },
+            {
+                term: "Tensor",
+                definition: "A multi-dimensional array used to store data in neural networks; can be thought of as a generalized matrix with multiple dimensions."
+            },
+            {
+                term: "Training/validation split",
+                definition: "Dividing data into two sets: one for teaching the model (training) and one for testing its performance (validation)."
             },
             {
                 term: "Overfitting",
-                question: "What is overfitting in machine learning?",
-                options: [
-                    "When a model memorizes training data too well and fails to generalize to new, unseen data",
-                    "When a model is too simple to capture the patterns in the data",
-                    "When the training process takes too long to complete",
-                    "When the model requires too much memory to run"
-                ],
-                correct: 0
-            },
-            {
-                term: "Softmax",
-                question: "What does the softmax function do?",
-                options: [
-                    "Converts raw scores into probabilities that sum to 1",
-                    "Increases the magnitude of all input values",
-                    "Selects the maximum value from a set of numbers",
-                    "Normalizes data to have zero mean and unit variance"
-                ],
-                correct: 0
-            },
-            {
-                term: "Embedding",
-                question: "What is an embedding in neural networks?",
-                options: [
-                    "A way to represent discrete items (like words or tokens) as dense vectors of numbers",
-                    "The process of installing software on a computer",
-                    "A method for compressing large datasets",
-                    "A technique for encrypting sensitive information"
-                ],
-                correct: 0
-            },
-            {
-                term: "Gradient descent",
-                question: "What is gradient descent?",
-                options: [
-                    "An optimization method that iteratively adjusts parameters to minimize error",
-                    "A method for calculating the slope of a line",
-                    "A technique for reducing the size of neural network models",
-                    "A way to visualize high-dimensional data"
-                ],
-                correct: 0
-            },
-            {
-                term: "Residual connections",
-                question: "What are residual (skip) connections in neural networks?",
-                options: [
-                    "Connections that allow information to bypass layers, helping gradients flow through deep networks",
-                    "Connections that connect the output back to the input",
-                    "Connections that are only used during the testing phase",
-                    "Connections that randomly drop neurons during training"
-                ],
-                correct: 0
+                definition: "When a model memorizes training data too well and fails to generalize to new, unseen data."
             },
             {
                 term: "Batch dimension",
-                question: "What is the batch dimension in training?",
-                options: [
-                    "Processing multiple examples simultaneously during training to improve computational efficiency",
-                    "The total number of training examples in the dataset",
-                    "The number of epochs the model is trained for",
-                    "The size of the validation dataset"
-                ],
-                correct: 0
+                definition: "Processing multiple examples simultaneously during training to improve computational efficiency."
+            },
+            {
+                term: "Block size/context length",
+                definition: "The maximum number of previous tokens the model can look at when making predictions."
+            },
+            {
+                term: "Forward/backward pass",
+                definition: "Forward pass computes predictions; backward pass calculates gradients to update model parameters during training."
+            },
+            {
+                term: "Logits",
+                definition: "Raw prediction scores from a neural network before they are converted to probabilities."
+            },
+            {
+                term: "Negative log likelihood",
+                definition: "A loss function that measures how well predicted probabilities match actual outcomes; lower is better."
+            },
+            {
+                term: "Cross entropy",
+                definition: "A common loss function for classification tasks that measures the difference between predicted and actual probability distributions."
+            },
+            {
+                term: "Softmax",
+                definition: "A function that converts raw scores into probabilities that sum to 1, making them interpretable as probability distributions."
+            },
+            {
+                term: "Multinomial sampling",
+                definition: "Randomly selecting outcomes based on their assigned probabilities rather than always picking the most likely one."
+            },
+            {
+                term: "Adam optimizer",
+                definition: "An algorithm that adjusts model parameters during training to minimize loss, using adaptive learning rates."
+            },
+            {
+                term: "Learning rate",
+                definition: "A hyperparameter that controls how much model parameters change during each training step."
+            },
+            {
+                term: "Gradient descent",
+                definition: "An optimization method that iteratively adjusts parameters in the direction that reduces error."
+            },
+            {
+                term: "CUDA",
+                definition: "A parallel computing platform that allows neural networks to run on GPUs for faster training."
+            },
+            {
+                term: "Backpropagation",
+                definition: "The algorithm used to calculate how much each parameter contributed to the error, enabling parameter updates."
+            },
+            {
+                term: "Bag of words",
+                definition: "A simplified representation where word order is ignored and only word frequencies matter."
+            },
+            {
+                term: "Matrix multiplication",
+                definition: "A mathematical operation combining two matrices to produce a third, fundamental to neural network computations."
+            },
+            {
+                term: "Triangular matrix",
+                definition: "A matrix where all entries either above or below the diagonal are zero, used to enforce causal masking."
+            },
+            {
+                term: "Weighted aggregation",
+                definition: "Combining multiple values using different importance weights rather than treating them equally."
+            },
+            {
+                term: "Self-attention",
+                definition: "A mechanism where each token in a sequence can attend to and gather information from other tokens in the same sequence."
+            },
+            {
+                term: "Query/key/value vectors",
+                definition: "Three representations each token emits: query (what I'm looking for), key (what I contain), and value (what information I share)."
+            },
+            {
+                term: "Dot product",
+                definition: "A mathematical operation that measures similarity between two vectors by multiplying corresponding elements and summing them."
+            },
+            {
+                term: "Scaled attention",
+                definition: "Attention mechanism divided by the square root of the head size to prevent softmax from becoming too peaked during training."
+            },
+            {
+                term: "Multi-headed attention",
+                definition: "Running multiple attention mechanisms in parallel and concatenating results to capture different types of relationships."
+            },
+            {
+                term: "Feed-forward network",
+                definition: "A simple neural network layer applied independently to each token after attention, allowing individual processing."
+            },
+            {
+                term: "Residual connections/skip connections",
+                definition: "Connections that allow information to bypass layers, helping gradients flow through deep networks and improving training stability."
             },
             {
                 term: "Layer normalization",
-                question: "What does layer normalization do?",
-                options: [
-                    "Normalizes activations across features for each example, stabilizing training in deep networks",
-                    "Ensures all layers have the same number of neurons",
-                    "Removes unnecessary layers from the network",
-                    "Adds random noise to the activations during training"
-                ],
-                correct: 0
+                definition: "A technique that normalizes activations across features for each example, stabilizing training in deep networks."
+            },
+            {
+                term: "Dropout",
+                definition: "A regularization technique that randomly disables neurons during training to prevent overfitting and encourage robustness."
+            },
+            {
+                term: "Encoder/decoder blocks",
+                definition: "Repeating units in Transformer architecture containing attention and feed-forward layers."
+            },
+            {
+                term: "Cross-attention",
+                definition: "Attention where queries come from one source but keys/values come from a different source, used in encoder-decoder models."
+            },
+            {
+                term: "Autoregressive",
+                definition: "Generating output one piece at a time where each prediction depends on all previous predictions."
+            },
+            {
+                term: "Reinforcement learning (RLHF)",
+                definition: "Training method where a model learns from rewards based on human preferences rather than direct labels."
+            },
+            {
+                term: "Policy gradient",
+                definition: "An optimization method for reinforcement learning that adjusts the probability distribution of actions."
+            },
+            {
+                term: "Reward model",
+                definition: "A secondary model trained to predict human preferences, used to guide the main model's behavior."
+            },
+            {
+                term: "Fine-tuning",
+                definition: "Further training a pre-trained model on a smaller, task-specific dataset to adapt it for particular uses."
+            },
+            {
+                term: "Pre-training",
+                definition: "Initial training on a large general dataset before adapting to specific tasks."
             }
         ];
 
-        let currentQuestion = 0;
+        // Shuffle array utility
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Generate distractors (wrong answers)
+        function generateDistractors(correctTerm, allTerms, numDistractors = 3) {
+            const otherTerms = allTerms.filter(t => t.term !== correctTerm.term);
+            const shuffledOthers = shuffleArray(otherTerms);
+            return shuffledOthers.slice(0, numDistractors);
+        }
+
+        // Create question object
+        function createQuestion(termIndex) {
+            const correctTerm = terms[termIndex];
+            const distractors = generateDistractors(correctTerm, terms);
+            const options = shuffleArray([correctTerm, ...distractors]);
+            
+            return {
+                term: correctTerm.term,
+                correctDefinition: correctTerm.definition,
+                options: options.map(opt => ({
+                    text: opt.definition,
+                    isCorrect: opt.term === correctTerm.term
+                }))
+            };
+        }
+
+        // Quiz state
+        let currentQuestionIndex = 0;
         let score = 0;
-        let selectedOption = null;
+        let questions = [];
+        let answered = false;
 
-        function loadQuestion() {
-            const q = questions[currentQuestion];
-            
-            document.getElementById('question-number').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
-            document.getElementById('question-text').textContent = q.question;
-            
-            const optionsContainer = document.getElementById('options-container');
-            optionsContainer.innerHTML = '';
-            
-            q.options.forEach((option, index) => {
-                const btn = document.createElement('button');
-                btn.className = 'option-btn';
-                btn.textContent = option;
-                btn.onclick = () => selectOption(index);
-                optionsContainer.appendChild(btn);
-            });
-            
-            document.getElementById('progress').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
-            document.getElementById('next-btn').disabled = true;
-            selectedOption = null;
-        }
+        // DOM Elements
+        const quizSection = document.getElementById('quiz-section');
+        const resultsSection = document.getElementById('results-section');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedback = document.getElementById('feedback');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextBtn = document.getElementById('next-btn');
+        const currentScore = document.getElementById('current-score');
+        const questionNumber = document.getElementById('question-number');
+        const progressFill = document.getElementById('progress-fill');
+        const finalScore = document.getElementById('final-score');
+        const finalPercentage = document.getElementById('final-percentage');
+        const resultMessage = document.getElementById('result-message');
+        const restartBtn = document.getElementById('restart-btn');
 
-        function selectOption(index) {
-            const buttons = document.querySelectorAll('.option-btn');
-            buttons.forEach(btn => btn.disabled = true);
+        // Initialize quiz
+        function initQuiz() {
+            // Shuffle question order
+            const questionIndices = shuffleArray(Array.from({length: terms.length}, (_, i) => i));
+            questions = questionIndices.map(i => createQuestion(i));
             
-            buttons[index].classList.add(selectedOption === index ? 'selected' : '');
-            selectedOption = index;
-            
-            if (index === questions[currentQuestion].correct) {
-                buttons[index].classList.add('correct');
-                score++;
-                document.getElementById('current-score').textContent = score;
-            } else {
-                buttons[index].classList.add('incorrect');
-                buttons[questions[currentQuestion].correct].classList.add('correct');
-            }
-            
-            document.getElementById('next-btn').disabled = false;
-        }
-
-        function nextQuestion() {
-            currentQuestion++;
-            
-            if (currentQuestion < questions.length) {
-                loadQuestion();
-            } else {
-                showResults();
-            }
-        }
-
-        function showResults() {
-            document.getElementById('quiz-body').classList.add('hidden');
-            document.getElementById('quiz-footer').classList.add('hidden');
-            document.getElementById('results-container').classList.remove('hidden');
-            
-            const percentage = (score / questions.length) * 100;
-            document.getElementById('results-score').textContent = `${score}/${questions.length}`;
-            
-            let message = '';
-            let icon = '';
-            
-            if (percentage >= 90) {
-                message = "Excellent! You have mastered these technical terms!";
-                icon = "🏆";
-            } else if (percentage >= 70) {
-                message = "Great job! You have a solid understanding of these terms.";
-                icon = "🎉";
-            } else if (percentage >= 50) {
-                message = "Good effort! Review the terms and try again to improve.";
-                icon = "📚";
-            } else {
-                message = "Keep studying! These terms are complex and take time to master.";
-                icon = "💪";
-            }
-            
-            document.getElementById('results-message').textContent = message;
-            document.getElementById('results-icon').textContent = icon;
-            
-            if (percentage >= 70) {
-                document.getElementById('results-title').textContent = "Quiz Complete!";
-            } else {
-                document.getElementById('results-title').textContent = "Quiz Complete!";
-            }
-        }
-
-        function restartQuiz() {
-            currentQuestion = 0;
+            currentQuestionIndex = 0;
             score = 0;
-            selectedOption = null;
-            document.getElementById('current-score').textContent = '0';
-            document.getElementById('results-container').classList.add('hidden');
-            document.getElementById('quiz-body').classList.remove('hidden');
-            document.getElementById('quiz-footer').classList.remove('hidden');
+            answered = false;
+            
+            quizSection.classList.add('show');
+            resultsSection.classList.remove('show');
+            
+            updateUI();
             loadQuestion();
         }
 
-        // Initialize quiz
-        loadQuestion();
+        // Update UI elements
+        function updateUI() {
+            currentScore.textContent = score;
+            questionNumber.textContent = currentQuestionIndex + 1;
+            const progressPercent = ((currentQuestionIndex) / terms.length) * 100;
+            progressFill.style.width = `${progressPercent}%`;
+        }
+
+        // Load current question
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            questionText.textContent = `What is the definition of "${question.term}"?`;
+            
+            optionsContainer.innerHTML = '';
+            feedback.classList.remove('show', 'correct', 'incorrect');
+            nextBtn.classList.remove('show');
+            answered = false;
+            
+            question.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.text;
+                btn.onclick = () => handleAnswer(index, option.isCorrect);
+                optionsContainer.appendChild(btn);
+            });
+            
+            updateUI();
+        }
+
+        // Handle answer selection
+        function handleAnswer(selectedIndex, isCorrect) {
+            if (answered) return;
+            answered = true;
+            
+            const buttons = optionsContainer.querySelectorAll('.option-btn');
+            const question = questions[currentQuestionIndex];
+            
+            // Disable all buttons
+            buttons.forEach(btn => btn.disabled = true);
+            
+            // Highlight selected and correct answers
+            if (isCorrect) {
+                buttons[selectedIndex].classList.add('correct');
+                score++;
+                feedbackTitle.textContent = '✓ Correct!';
+                feedbackTitle.style.color = '#155724';
+                feedback.classList.add('correct');
+            } else {
+                buttons[selectedIndex].classList.add('incorrect');
+                // Find and highlight correct answer
+                const correctIndex = question.options.findIndex(opt => opt.isCorrect);
+                buttons[correctIndex].classList.add('correct');
+                feedbackTitle.textContent = '✗ Incorrect';
+                feedbackTitle.style.color = '#721c24';
+                feedback.classList.add('incorrect');
+            }
+            
+            // Show feedback
+            feedbackText.textContent = `The correct definition is: ${question.correctDefinition}`;
+            feedback.classList.add('show');
+            
+            // Show next button
+            nextBtn.classList.add('show');
+            
+            // Update score display
+            currentScore.textContent = score;
+        }
+
+        // Go to next question
+        nextBtn.onclick = () => {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex >= terms.length) {
+                showResults();
+            } else {
+                loadQuestion();
+            }
+        };
+
+        // Show final results
+        function showResults() {
+            quizSection.classList.remove('show');
+            resultsSection.classList.add('show');
+            
+            const percentage = Math.round((score / terms.length) * 100);
+            finalScore.textContent = `${score}/${terms.length}`;
+            finalPercentage.textContent = `${percentage}%`;
+            
+            // Custom message based on score
+            if (percentage >= 90) {
+                resultMessage.textContent = "🏆 Outstanding! You're a master of these technical terms!";
+            } else if (percentage >= 75) {
+                resultMessage.textContent = "👏 Great job! You have strong knowledge of these concepts.";
+            } else if (percentage >= 60) {
+                resultMessage.textContent = "📚 Good effort! Keep studying to strengthen your understanding.";
+            } else {
+                resultMessage.textContent = "💪 Keep practicing! Review the terms and try again.";
+            }
+        }
+
+        // Restart quiz
+        restartBtn.onclick = initQuiz;
+
+        // Start the quiz on page load
+        window.onload = initQuiz;
     </script>
 </body>
 </html>
